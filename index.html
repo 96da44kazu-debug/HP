@@ -295,7 +295,7 @@
             color: var(--text-sub);
         }
 
-        /* 📰 【新設】毎日更新「今日の理科（PDF）」セクション */
+        /* 📰 毎日更新「今日の理科（PDF）」セクション */
         .latest-pdf-card {
             background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
             border: 2px solid #f59e0b;
@@ -308,6 +308,13 @@
             gap: 20px;
             flex-wrap: wrap;
             box-shadow: 0 6px 16px rgba(245, 158, 11, 0.12);
+        }
+
+        /* ✨ 特別号が最新号のときのカードデザイン */
+        .latest-pdf-card.is-special {
+            background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
+            border-color: #8b5cf6;
+            box-shadow: 0 6px 16px rgba(139, 92, 246, 0.14);
         }
 
         .latest-pdf-info {
@@ -340,6 +347,10 @@
             color: #92400e;
         }
 
+        .is-special .badge-date {
+            color: #5b21b6;
+        }
+
         .badge-field {
             background: #ffffff;
             color: #b45309;
@@ -350,6 +361,12 @@
             border-radius: 6px;
         }
 
+        .is-special .badge-field {
+            background: #7c3aed;
+            color: #ffffff;
+            border-color: #7c3aed;
+        }
+
         .latest-pdf-info h3 {
             font-size: 1.25rem;
             font-weight: 900;
@@ -358,9 +375,17 @@
             line-height: 1.4;
         }
 
+        .is-special .latest-pdf-info h3 {
+            color: #4c1d95;
+        }
+
         .latest-pdf-info p {
             font-size: 0.88rem;
             color: #92400e;
+        }
+
+        .is-special .latest-pdf-info p {
+            color: #5b21b6;
         }
 
         .btn-pdf-open {
@@ -382,6 +407,15 @@
         .btn-pdf-open:hover {
             background: #b45309;
             transform: translateY(-2px);
+        }
+
+        .is-special .btn-pdf-open {
+            background: #7c3aed;
+            box-shadow: 0 4px 10px rgba(124, 58, 237, 0.25);
+        }
+
+        .is-special .btn-pdf-open:hover {
+            background: #6d28d9;
         }
 
         /* アーカイブリスト */
@@ -424,6 +458,20 @@
             border-color: var(--primary);
         }
 
+        /* 特別号フィルターボタンのアクセント */
+        .filter-btn[data-field="特別号"] {
+            border-color: #c4b5fd;
+            color: #6d28d9;
+            background: #f5f3ff;
+        }
+
+        .filter-btn[data-field="特別号"].active,
+        .filter-btn[data-field="特別号"]:hover {
+            background: #7c3aed;
+            color: #ffffff;
+            border-color: #7c3aed;
+        }
+
         .pdf-archive-list {
             list-style: none;
             display: flex;
@@ -454,6 +502,16 @@
             transform: translateX(3px);
         }
 
+        .pdf-archive-item.is-special {
+            background: #faf5ff;
+            border-color: #e9d5ff;
+        }
+
+        .pdf-archive-item.is-special:hover {
+            background: #f3e8ff;
+            border-color: #c084fc;
+        }
+
         .archive-item-left {
             display: flex;
             align-items: center;
@@ -475,6 +533,11 @@
             padding: 2px 8px;
             border-radius: 4px;
             font-weight: 700;
+        }
+
+        .archive-tag.tag-special {
+            background: #7c3aed;
+            color: #ffffff;
         }
 
         .archive-name {
@@ -781,6 +844,7 @@
                     <button type="button" class="filter-btn" data-field="化学">化学</button>
                     <button type="button" class="filter-btn" data-field="生物">生物</button>
                     <button type="button" class="filter-btn" data-field="地学">地学</button>
+                    <button type="button" class="filter-btn" data-field="特別号">✨ 特別号</button>
                 </div>
             </div>
             <ul class="pdf-archive-list" id="pdf-archive-list"></ul>
@@ -950,17 +1014,18 @@
             if (!list || list.length === 0) return;
 
             const latest = list[0];
+            const isSpecial = latest.field === '特別号';
             const clickAttr = latest.isSample
                 ? `href="#" onclick="showToast('📄 サンプル表示です。pdfフォルダにPDFを追加すると実際に開きます！'); return false;"`
                 : `href="${latest.file}" target="_blank" rel="noopener noreferrer"`;
 
             container.innerHTML = `
-                <div class="latest-pdf-card">
+                <div class="latest-pdf-card ${isSpecial ? 'is-special' : ''}">
                     <div class="latest-pdf-info">
                         <div class="latest-badges">
                             <span class="badge-new">NEW! 最新号</span>
                             <span class="badge-date">${latest.date}</span>
-                            <span class="badge-field">${latest.field}</span>
+                            <span class="badge-field">${isSpecial ? '✨ ' + latest.field : latest.field}</span>
                         </div>
                         <h3>${latest.title}</h3>
                         <p>${latest.summary || ''}</p>
@@ -984,16 +1049,17 @@
             }
 
             listEl.innerHTML = filtered.map(item => {
+                const isSpecial = item.field === '特別号';
                 const clickAttr = item.isSample
                     ? `href="#" onclick="showToast('📄 サンプル表示です。pdfフォルダにPDFを追加すると実際に開きます！'); return false;"`
                     : `href="${item.file}" target="_blank" rel="noopener noreferrer"`;
 
                 return `
                     <li>
-                        <a ${clickAttr} class="pdf-archive-item">
+                        <a ${clickAttr} class="pdf-archive-item ${isSpecial ? 'is-special' : ''}">
                             <div class="archive-item-left">
                                 <span class="archive-date">${item.date}</span>
-                                <span class="archive-tag">${item.field}</span>
+                                <span class="archive-tag ${isSpecial ? 'tag-special' : ''}">${isSpecial ? '✨ ' + item.field : item.field}</span>
                                 <span class="archive-name">${item.title}</span>
                             </div>
                             <span class="archive-link-label">PDFを見る ↗</span>
