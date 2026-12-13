@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>よい科学者育成所 | 理科ポータルサイト</title>
-    <meta name="description" content="理科を学び、理科について何か気づきのある学習ポータルサイト。理科スタイル診断、理科ゲーム、毎日更新の「今日の理科」PDFなどを公開中。">
+    <meta name="description" content="理科を学び、理科について何か気づきのある学習ポータルサイト。理科スタイル診断、理科ゲーム、理科シミュレータ、毎日更新の「今日の理科」PDFなどを公開中。">
     
     <!-- SNSシェア用 OGP設定 -->
     <meta property="og:title" content="よい科学者育成所">
@@ -596,14 +596,14 @@
         }
 
         .app-card.simulator {
-            background: #f8fafc;
-            border: 2px dashed #cbd5e1;
-            color: #475569;
-            cursor: pointer;
+            background: linear-gradient(145deg, #ecfdf5 0%, #d1fae5 100%);
+            border-color: #a7f3d0;
+            color: #064e3b;
         }
         .app-card.simulator:hover {
-            background: #f1f5f9;
-            border-color: #94a3b8;
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(13, 148, 136, 0.18);
+            border-color: #0d9488;
         }
 
         .app-card-top {
@@ -628,7 +628,7 @@
 
         .status-live { background: #0284c7; color: #ffffff; }
         .status-game { background: #ff007f; color: #ffffff; }
-        .status-soon { background: #e2e8f0; color: #475569; }
+        .status-sim  { background: #0d9488; color: #ffffff; }
 
         .app-card h3 {
             font-size: 1.25rem;
@@ -653,7 +653,7 @@
 
         .style-check .app-action { color: #0284c7; }
         .rika-game .app-action { color: #03dac6; }
-        .simulator .app-action { color: #64748b; }
+        .simulator .app-action { color: #0d9488; }
 
         /* ✏️ 勉強ツールリスト */
         .tool-list {
@@ -882,18 +882,18 @@
                     <span class="app-action">ゲームをプレイ ↗</span>
                 </a>
 
-                <!-- 3. 理科シミュレータ（準備中） -->
-                <div class="app-card simulator" role="button" tabindex="0" onclick="showToast('🔬 理科シミュレータは現在開発中です！実験をWeb上で体験できるよう準備しているのでお楽しみに！')" onkeydown="if(event.key==='Enter') this.click()">
+                <!-- 3. 理科シミュレータ -->
+                <a href="https://96da44kazu-debug.github.io/simulator/" target="_blank" rel="noopener noreferrer" class="app-card simulator">
                     <div>
                         <div class="app-card-top">
                             <span class="app-icon">⚗️</span>
-                            <span class="app-status status-soon">準備中</span>
+                            <span class="app-status status-sim">公開中</span>
                         </div>
                         <h3>理科シミュレータ</h3>
                         <p>回路や光の屈折、天体の動きなどを画面上で自由に動かして確かめられる実験シミュレータです。</p>
                     </div>
-                    <span class="app-action">Coming Soon...</span>
-                </div>
+                    <span class="app-action">実験スタート ↗</span>
+                </a>
             </div>
         </div>
 
@@ -965,8 +965,8 @@
             }
         ];
 
-        // 公開中のWebアプリ数（理科スタイル診断、理科ゲーム = 2個）
-        const PUBLISHED_APPS_COUNT = 2;
+        // 公開中のWebアプリ数（理科スタイル診断、理科ゲーム、理科シミュレータ = 3個）
+        const PUBLISHED_APPS_COUNT = 3;
 
         // ==========================================
         // 2. 名言表示ロジック
