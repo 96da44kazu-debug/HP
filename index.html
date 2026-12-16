@@ -935,7 +935,7 @@
         © よい科学者育成所 All Rights Reserved.
     </footer>
 
-    <script>
+<script>
         // ==========================================
         // 1. 内蔵データ（外部JSファイル未作成時のサンプル）
         // ==========================================
@@ -954,22 +954,27 @@
                 summary: "太陽の光と空気の粒がぶつかる「光の散乱」の仕組みを1枚で解説！",
                 file: "pdf/2026-12-06.pdf",
                 isSample: true
-            },
-            {
-                date: "2026-12-05",
-                field: "生物",
-                title: "オオカナダモの観察で気づく生命の神秘",
-                summary: "顕微鏡の向こう側で動く「細胞質流動」に隠された植物の知恵とは？",
-                file: "pdf/2026-12-05.pdf",
-                isSample: true
             }
         ];
 
-        // 公開中のWebアプリ数（理科スタイル診断、理科ゲーム、理科シミュレータ = 3個）
-        const PUBLISHED_APPS_COUNT = 3;
+        // 公開中のWebアプリ数（理科スタイル診断、理科ゲーム = 2個）
+        const PUBLISHED_APPS_COUNT = 2;
 
         // ==========================================
-        // 2. 名言表示ロジック
+        // 2. 今日の日付（YYYY-MM-DD形式・日本時間基準）を取得
+        // ==========================================
+        function getTodayString() {
+            const now = new Date();
+            // JST (UTC+9) で YYYY-MM-DD を生成
+            const jst = new Date(now.getTime() + (9 * 60 + now.getTimezoneOffset()) * 60000);
+            const y = jst.getFullYear();
+            const m = String(jst.getMonth() + 1).padStart(2, '0');
+            const d = String(jst.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        // ==========================================
+        // 3. 名言表示ロジック
         // ==========================================
         let currentQuoteIndex = -1;
         function displayRandomQuote() {
@@ -989,7 +994,7 @@
         }
 
         // ==========================================
-        // 3. トースト通知
+        // 4. トースト通知
         // ==========================================
         let toastTimer;
         function showToast(message) {
@@ -1001,12 +1006,22 @@
         }
 
         // ==========================================
-        // 4. 「今日の理科（PDF）」描画＆ステータス自動計算
+        // 5. 「今日の理科（PDF）」描画＆自動公開フィルタリング
         // ==========================================
         function getDailyRikaList() {
-            return (typeof DAILY_RIKA_PDFS !== 'undefined' && Array.isArray(DAILY_RIKA_PDFS) && DAILY_RIKA_PDFS.length > 0)
+            const rawList = (typeof DAILY_RIKA_PDFS !== 'undefined' && Array.isArray(DAILY_RIKA_PDFS) && DAILY_RIKA_PDFS.length > 0)
                 ? DAILY_RIKA_PDFS
                 : FALLBACK_DAILY_RIKA;
+
+            // サンプルデータの場合はそのまま返す
+            if (rawList[0]?.isSample) return rawList;
+
+            // 今日の日付（YYYY-MM-DD）以前のデータだけを抽出（未来の日付は自動で隠す）
+            const todayStr = getTodayString();
+            const publishedList = rawList.filter(item => item.date <= todayStr);
+
+            // 万が一すべて未来の日付だった場合は、最も古い1件だけ表示して空欄を防ぐ
+            return publishedList.length > 0 ? publishedList : [rawList[rawList.length - 1]];
         }
 
         function renderLatestPdf(list) {
@@ -1074,7 +1089,7 @@
             displayRandomQuote();
             document.getElementById('refresh-quote-btn').addEventListener('click', displayRandomQuote);
 
-            // 今日の理科PDF初期化
+            // 今日の理科PDF初期化（今日の日付までを自動抽出）
             const pdfList = getDailyRikaList();
             renderLatestPdf(pdfList);
             renderArchiveList(pdfList, "ALL");
