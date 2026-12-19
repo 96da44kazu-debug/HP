@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>よい科学者育成所 | 理科ポータルサイト</title>
-    <meta name="description" content="理科を学び、理科について何か気づきのある学習ポータルサイト。理科スタイル診断、理科ゲーム、理科シミュレータ、5分間チェック、毎日更新の「今日の理科」PDFなどを公開中。">
+    <meta name="description" content="理科を学び、理科について何か気づきのある学習ポータルサイト。理科スタイル診断、理科ゲーム、理科シミュレータ、5分間チェック、理科小説、毎日更新の「今日の理科」PDFなどを公開中。">
     
     <!-- SNSシェア用 OGP設定 -->
     <meta property="og:title" content="よい科学者育成所">
@@ -553,10 +553,10 @@
             white-space: nowrap;
         }
 
-        /* 🚀 メインコンテンツ（4つのアプリ・ポータルカード） */
+        /* 🚀 メインコンテンツ（5つのアプリ・ポータルカード） */
         .app-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
             gap: 20px;
             margin-top: 20px;
         }
@@ -618,6 +618,17 @@
             border-color: #7c3aed;
         }
 
+        .app-card.rika-novels {
+            background: linear-gradient(145deg, #fffbeb 0%, #fef3c7 100%);
+            border-color: #fde68a;
+            color: #78350f;
+        }
+        .app-card.rika-novels:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(217, 119, 6, 0.18);
+            border-color: #d97706;
+        }
+
         .app-card-top {
             display: flex;
             justify-content: space-between;
@@ -642,6 +653,7 @@
         .status-game  { background: #ff007f; color: #ffffff; }
         .status-sim   { background: #0d9488; color: #ffffff; }
         .status-check { background: #7c3aed; color: #ffffff; }
+        .status-novel { background: #d97706; color: #ffffff; }
 
         .app-card h3 {
             font-size: 1.25rem;
@@ -668,6 +680,7 @@
         .rika-game .app-action      { color: #03dac6; }
         .simulator .app-action      { color: #0d9488; }
         .five-min-check .app-action { color: #7c3aed; }
+        .rika-novels .app-action    { color: #d97706; }
 
         /* ✏️ 勉強ツールリスト */
         .tool-list {
@@ -865,10 +878,10 @@
             <ul class="pdf-archive-list" id="pdf-archive-list"></ul>
         </div>
 
-        <!-- 🚀 メインコンテンツ（4大リンク） -->
+        <!-- 🚀 メインコンテンツ（5大リンク） -->
         <div class="card-panel" id="apps">
             <h2 class="section-title">🚀 科学者育成Webアプリ</h2>
-            <p class="section-subtitle">診断・ゲーム・シミュレーション・小テストを通して、理科のセンスを磨こう！</p>
+            <p class="section-subtitle">診断・ゲーム・シミュレーション・小テスト・小説を通して、理科のセンスを磨こう！</p>
 
             <div class="app-grid">
                 <!-- 1. 理科スタイル診断 -->
@@ -921,6 +934,19 @@
                         <p>スキマ時間の5分でサクッと理解度を確認できる、単元別のスピード定着チェックアプリです！</p>
                     </div>
                     <span class="app-action">チェック開始 ↗</span>
+                </a>
+
+                <!-- 5. 理科小説 -->
+                <a href="https://96da44kazu-debug.github.io/rika-novels/" target="_blank" rel="noopener noreferrer" class="app-card rika-novels">
+                    <div>
+                        <div class="app-card-top">
+                            <span class="app-icon">📖</span>
+                            <span class="app-status status-novel">公開中</span>
+                        </div>
+                        <h3>理科小説</h3>
+                        <p>科学の仕組みや現象を物語で楽しめるオリジナル短編小説サイト。読んでいくうちに自然と理科が好きになる！</p>
+                    </div>
+                    <span class="app-action">物語を読む ↗</span>
                 </a>
             </div>
         </div>
@@ -985,8 +1011,8 @@
             }
         ];
 
-        // 公開中のWebアプリ数（理科スタイル診断、理科ゲーム、理科シミュレータ、5分間チェック = 4個）
-        const PUBLISHED_APPS_COUNT = 4;
+        // 公開中のWebアプリ数（理科スタイル診断、理科ゲーム、理科シミュレータ、5分間チェック、理科小説 = 5個）
+        const PUBLISHED_APPS_COUNT = 5;
 
         // ==========================================
         // 2. 今日の日付（YYYY-MM-DD形式・日本時間基準）を取得
