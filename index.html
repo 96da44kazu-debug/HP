@@ -104,6 +104,8 @@
             display: flex;
             list-style: none;
             gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
         }
 
         nav a {
@@ -171,7 +173,7 @@
             margin: 0 auto 24px;
         }
 
-        /* 📊 ステータスバッジ（最終更新日 & 公開コンテンツ数 & 累計訪問数） */
+        /* 📊 ステータスバッジ */
         .status-bar {
             display: flex;
             justify-content: center;
@@ -279,6 +281,50 @@
             box-shadow: var(--shadow-md);
             margin-bottom: 28px;
             border: 1px solid var(--border);
+        }
+
+        /* 🧰 便利なデジタルツール（横アイコン並び） */
+        .quick-tools-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .quick-tool-item {
+            display: inline-flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            text-decoration: none;
+            color: var(--text-main);
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .quick-tool-item:hover {
+            background: #f0f9ff;
+            border-color: #38bdf8;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px -4px rgba(2, 132, 199, 0.2);
+        }
+
+        .quick-tool-icon {
+            font-size: 1.25rem;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .quick-tool-label {
+            font-size: 0.88rem;
+            font-weight: 700;
         }
 
         /* 🧪 科学者の名言ディスプレイエリア */
@@ -912,9 +958,11 @@
         </a>
         <nav>
             <ul>
+                <li><a href="#quick-tools">便利ツール</a></li>
                 <li><a href="#daily-pdf">今日の理科</a></li>
                 <li><a href="#apps">Webアプリ</a></li>
                 <li><a href="#tools">勉強ツール</a></li>
+                <li><a href="#qa-section">質問箱</a></li>
             </ul>
         </nav>
     </header>
@@ -958,6 +1006,35 @@
                 </div>
                 <div class="quote-text" id="display-quote-text">「探査中...」</div>
                 <div class="quote-author" id="display-quote-author">―― 科学者</div>
+            </div>
+        </div>
+
+        <!-- 🧰 便利なデジタルツール（横アイコン型リンク集） -->
+        <div class="card-panel" id="quick-tools">
+            <h2 class="section-title">🧰 便利なデジタルツール</h2>
+            <p class="section-subtitle">計算や思考の整理、グラフ作成にすぐ使えるミニツール集。</p>
+
+            <div class="quick-tools-grid">
+                <a href="https://96da44kazu-debug.github.io/calculator/" target="_blank" rel="noopener noreferrer" class="quick-tool-item" data-tool-name="ツール: 電卓">
+                    <span class="quick-tool-icon">🧮</span>
+                    <span class="quick-tool-label">電卓</span>
+                </a>
+                <a href="https://96da44kazu-debug.github.io/venn-diagram/" target="_blank" rel="noopener noreferrer" class="quick-tool-item" data-tool-name="ツール: ベン図">
+                    <span class="quick-tool-icon">⭕</span>
+                    <span class="quick-tool-label">ベン図</span>
+                </a>
+                <a href="https://96da44kazu-debug.github.io/proportion/" target="_blank" rel="noopener noreferrer" class="quick-tool-item" data-tool-name="ツール: みはじ">
+                    <span class="quick-tool-icon">⏱️</span>
+                    <span class="quick-tool-label">みはじ</span>
+                </a>
+                <a href="https://96da44kazu-debug.github.io/graph/" target="_blank" rel="noopener noreferrer" class="quick-tool-item" data-tool-name="ツール: グラフ">
+                    <span class="quick-tool-icon">📈</span>
+                    <span class="quick-tool-label">グラフ</span>
+                </a>
+                <a href="https://96da44kazu-debug.github.io/memo/" target="_blank" rel="noopener noreferrer" class="quick-tool-item" data-tool-name="ツール: メモ">
+                    <span class="quick-tool-icon">📝</span>
+                    <span class="quick-tool-label">メモ</span>
+                </a>
             </div>
         </div>
 
@@ -1090,6 +1167,33 @@
             </ul>
         </div>
 
+        <!-- 💬 問い合わせ・質問フォーム（答えるかは気分次第） -->
+        <div class="card-panel" id="qa-section">
+            <h2 class="section-title">💬 理科の質問箱・コメント（答えるかは気分次第！）</h2>
+            <p class="section-subtitle">
+                理科のギモン、感想、リクエストなどをどうぞ。<br>
+                ※<strong>匿名での投稿はできません</strong>（お名前またはニックネームが必須です）。<br>
+                ※返答するかどうかは管理人の<strong>気分次第</strong>です。採用した質問は別サイト「Rikaa!知恵袋」で回答します！
+            </p>
+
+            <form id="qa-form" style="margin-top: 20px; display: flex; flex-direction: column; gap: 12px;">
+                <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                    <input type="text" id="qa-name" required maxlength="30" placeholder="お名前 / ニックネーム（必須・匿名不可）"
+                        style="flex: 1; min-width: 200px; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.92rem;">
+                    <select id="qa-category" style="padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.92rem;">
+                        <option value="質問">❓ 理科の質問</option>
+                        <option value="コメント">💭 コメント・感想</option>
+                        <option value="要望">✨ 機能・教材の要望</option>
+                    </select>
+                </div>
+                <textarea id="qa-message" required rows="3" maxlength="500" placeholder="内容を入力してください（500文字まで）"
+                    style="width: 100%; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.92rem; resize: vertical;"></textarea>
+                <!-- スパム対策 -->
+                <input type="text" id="qa-hp" style="display:none;" tabindex="-1" autocomplete="off">
+                <button type="submit" class="tool-btn" id="qa-submit-btn" style="align-self: flex-end; padding: 10px 24px; font-size: 0.9rem;">送信する</button>
+            </form>
+        </div>
+
         <!-- 📊 訪問者アクセス状況（累計 & 日別グラフ） -->
         <div class="card-panel" id="access-stats">
             <h2 class="section-title">📊 訪問者アクセス状況</h2>
@@ -1137,7 +1241,6 @@
             }
         ];
 
-        // 公開中のWebアプリ・特設サイト数（RIPANT、理科スタイル診断、理科ゲーム、理科シミュレータ、5分間チェック、理科小説 = 6個）
         const PUBLISHED_APPS_COUNT = 6;
 
         // Google Apps Script (GAS) ウェブアプリURL
@@ -1264,20 +1367,34 @@
         }
 
         // ==========================================
-        // 6. 訪問数カウント（リロード対策）＆日別グラフ描画
+        // 6. 自分のアクセス除外 & イベント計測 & 訪問数グラフ
         // ==========================================
+        function isExcluded() {
+            return localStorage.getItem('rika_exclude_my_access') === 'true';
+        }
+
+        function trackEvent(label) {
+            if (isExcluded()) return;
+            fetch(GAS_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ page: location.pathname, type: 'click', label: label })
+            }).catch(() => {});
+        }
+
         async function initAccessCounter() {
             const pagePath = location.pathname;
             const visitKey = 'visited_' + pagePath;
 
-            // リロード対策：同じタブ（セッション）でまだ記録していない場合のみ送信
-            if (!sessionStorage.getItem(visitKey)) {
+            // リロード対策 & 自分のアクセス除外
+            if (!isExcluded() && !sessionStorage.getItem(visitKey)) {
                 try {
                     await fetch(GAS_URL, {
                         method: 'POST',
                         mode: 'no-cors',
                         headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ page: pagePath })
+                        body: JSON.stringify({ page: pagePath, type: 'view', label: '' })
                     });
                     sessionStorage.setItem(visitKey, 'true');
                 } catch (err) {
@@ -1333,7 +1450,10 @@
         document.addEventListener('DOMContentLoaded', () => {
             // 名言初期化
             displayRandomQuote();
-            document.getElementById('refresh-quote-btn').addEventListener('click', displayRandomQuote);
+            document.getElementById('refresh-quote-btn').addEventListener('click', () => {
+                displayRandomQuote();
+                trackEvent('ボタン: 別の名言');
+            });
 
             // 今日の理科PDF初期化（今日の日付までを自動抽出）
             const pdfList = getDailyRikaList();
@@ -1354,7 +1474,55 @@
                     document.querySelectorAll('#field-filters .filter-btn').forEach(b => b.classList.remove('active'));
                     btn.classList.add('active');
                     renderArchiveList(pdfList, btn.dataset.field);
+                    trackEvent(`フィルター: ${btn.dataset.field}`);
                 });
+            });
+
+            // 便利なデジタルツールのクリック計測
+            document.querySelectorAll('.quick-tool-item').forEach(el => {
+                el.addEventListener('click', () => {
+                    const name = el.dataset.toolName || el.innerText.trim();
+                    trackEvent(name);
+                });
+            });
+
+            // 特設サイト・アプリ・PDFのクリック計測
+            document.querySelectorAll('.ripant-banner, .app-card, .btn-pdf-open, .pdf-archive-item').forEach(el => {
+                el.addEventListener('click', () => {
+                    const title = el.querySelector('h3, .ripant-title, .archive-name')?.innerText?.trim() || el.href;
+                    trackEvent(title);
+                });
+            });
+
+            // 問い合わせ・質問フォーム送信処理
+            document.getElementById('qa-form')?.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (document.getElementById('qa-hp').value) return; // ボット対策
+                const name = document.getElementById('qa-name').value.trim();
+                const category = document.getElementById('qa-category').value;
+                const message = document.getElementById('qa-message').value.trim();
+                if (!name || !message) {
+                    showToast('お名前と内容を入力してください。');
+                    return;
+                }
+                const btn = document.getElementById('qa-submit-btn');
+                btn.disabled = true;
+                btn.textContent = '送信中...';
+                try {
+                    await fetch(GAS_URL, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ type: 'qa_submit', name, category, message })
+                    });
+                    document.getElementById('qa-form').reset();
+                    showToast('送信しました！返答は気分次第なので気長にお待ちください。');
+                } catch (err) {
+                    showToast('送信に失敗しました。');
+                } finally {
+                    btn.disabled = false;
+                    btn.textContent = '送信する';
+                }
             });
 
             // 訪問数カウンター＆グラフ初期化
