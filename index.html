@@ -19,6 +19,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
 
+    <!-- グラフ描画用 Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
     <style>
         :root {
             --primary: #1e293b;
@@ -168,7 +171,7 @@
             margin: 0 auto 24px;
         }
 
-        /* 📊 ステータスバッジ（最終更新日 & 公開コンテンツ数） */
+        /* 📊 ステータスバッジ（最終更新日 & 公開コンテンツ数 & 累計訪問数） */
         .status-bar {
             display: flex;
             justify-content: center;
@@ -374,7 +377,6 @@
             box-shadow: 0 6px 16px rgba(245, 158, 11, 0.12);
         }
 
-        /* ✨ 特別号が最新号のときのカードデザイン */
         .latest-pdf-card.is-special {
             background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
             border-color: #8b5cf6;
@@ -522,7 +524,6 @@
             border-color: var(--primary);
         }
 
-        /* 特別号フィルターボタンのアクセント */
         .filter-btn[data-field="特別号"] {
             border-color: #c4b5fd;
             color: #6d28d9;
@@ -814,6 +815,36 @@
             background: var(--accent);
         }
 
+        /* 📊 訪問者アクセス状況パネル */
+        .access-stats-summary {
+            display: inline-flex;
+            align-items: baseline;
+            gap: 8px;
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            padding: 10px 18px;
+            border-radius: 10px;
+            margin-top: 12px;
+            margin-bottom: 20px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: #0c4a6e;
+        }
+
+        .access-total-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--accent);
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 100%;
+            height: 260px;
+        }
+
         /* 🔔 トースト通知 */
         .toast {
             position: fixed;
@@ -899,6 +930,10 @@
             <div class="status-pill">
                 <span>📚 公開コンテンツ数：</span>
                 <span class="status-value" id="content-count-display">計算中...</span>
+            </div>
+            <div class="status-pill">
+                <span>👁 累計訪問数：</span>
+                <span class="status-value" id="hero-visitor-count">...</span>
             </div>
         </div>
     </section>
@@ -1055,6 +1090,22 @@
             </ul>
         </div>
 
+        <!-- 📊 訪問者アクセス状況（累計 & 日別グラフ） -->
+        <div class="card-panel" id="access-stats">
+            <h2 class="section-title">📊 訪問者アクセス状況</h2>
+            <p class="section-subtitle">みんなの学習の足あと（日別の訪問者数グラフ）</p>
+
+            <div class="access-stats-summary">
+                <span>累計訪問数：</span>
+                <span class="access-total-num" id="totalCount">...</span>
+                <span>人</span>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="accessChart"></canvas>
+            </div>
+        </div>
+
     </main>
 
     <!-- トースト通知 -->
@@ -1089,12 +1140,14 @@
         // 公開中のWebアプリ・特設サイト数（RIPANT、理科スタイル診断、理科ゲーム、理科シミュレータ、5分間チェック、理科小説 = 6個）
         const PUBLISHED_APPS_COUNT = 6;
 
+        // Google Apps Script (GAS) ウェブアプリURL
+        const GAS_URL = "https://script.google.com/macros/s/AKfycbzQaDAoy2yxS8ZU35sB3Tj-h-yqqIAs839YJs0pjaWbjbIF3VLePXmrLr7H4J_T2Gsuww/exec";
+
         // ==========================================
         // 2. 今日の日付（YYYY-MM-DD形式・日本時間基準）を取得
         // ==========================================
         function getTodayString() {
             const now = new Date();
-            // JST (UTC+9) で YYYY-MM-DD を生成
             const jst = new Date(now.getTime() + (9 * 60 + now.getTimezoneOffset()) * 60000);
             const y = jst.getFullYear();
             const m = String(jst.getMonth() + 1).padStart(2, '0');
@@ -1142,14 +1195,11 @@
                 ? DAILY_RIKA_PDFS
                 : FALLBACK_DAILY_RIKA;
 
-            // サンプルデータの場合はそのまま返す
             if (rawList[0]?.isSample) return rawList;
 
-            // 今日の日付（YYYY-MM-DD）以前のデータだけを抽出（未来の日付は自動で隠す）
             const todayStr = getTodayString();
             const publishedList = rawList.filter(item => item.date <= todayStr);
 
-            // 万が一すべて未来の日付だった場合は、最も古い1件だけ表示して空欄を防ぐ
             return publishedList.length > 0 ? publishedList : [rawList[rawList.length - 1]];
         }
 
@@ -1213,6 +1263,73 @@
             }).join('');
         }
 
+        // ==========================================
+        // 6. 訪問数カウント（リロード対策）＆日別グラフ描画
+        // ==========================================
+        async function initAccessCounter() {
+            const pagePath = location.pathname;
+            const visitKey = 'visited_' + pagePath;
+
+            // リロード対策：同じタブ（セッション）でまだ記録していない場合のみ送信
+            if (!sessionStorage.getItem(visitKey)) {
+                try {
+                    await fetch(GAS_URL, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ page: pagePath })
+                    });
+                    sessionStorage.setItem(visitKey, 'true');
+                } catch (err) {
+                    console.error('カウント送信エラー:', err);
+                }
+            }
+
+            // 集計データを取得してヒーローとグラフに反映
+            try {
+                const res = await fetch(GAS_URL);
+                const data = await res.json();
+                const totalText = Number(data.total || 0).toLocaleString();
+
+                document.getElementById('totalCount').textContent = totalText;
+                document.getElementById('hero-visitor-count').textContent = `${totalText} 人`;
+
+                const labels = Object.keys(data.daily || {});
+                const counts = Object.values(data.daily || {});
+
+                new Chart(document.getElementById('accessChart').getContext('2d'), {
+                    type: 'bar',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: '日別の訪問者数',
+                            data: counts,
+                            backgroundColor: 'rgba(2, 132, 199, 0.65)',
+                            hoverBackgroundColor: 'rgba(2, 132, 199, 0.9)',
+                            borderRadius: 6
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: { stepSize: 1 }
+                            }
+                        }
+                    }
+                });
+            } catch (err) {
+                console.error('アクセスデータ取得エラー:', err);
+                document.getElementById('totalCount').textContent = '-';
+                document.getElementById('hero-visitor-count').textContent = '取得失敗';
+            }
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
             // 名言初期化
             displayRandomQuote();
@@ -1239,6 +1356,9 @@
                     renderArchiveList(pdfList, btn.dataset.field);
                 });
             });
+
+            // 訪問数カウンター＆グラフ初期化
+            initAccessCounter();
         });
     </script>
 </body>
