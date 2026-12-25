@@ -206,6 +206,69 @@
             z-index: 10;
         }
 
+        /* ✨ 特設サイト RIPANT バナー */
+        .ripant-banner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #ec4899 100%);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 20px 28px;
+            border-radius: 16px;
+            margin-bottom: 24px;
+            box-shadow: 0 12px 28px -6px rgba(124, 58, 237, 0.45);
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .ripant-banner:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 32px -6px rgba(124, 58, 237, 0.6);
+        }
+
+        .ripant-banner-content {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .ripant-badge {
+            display: inline-block;
+            width: fit-content;
+            background: #facc15;
+            color: #1e1b4b;
+            font-size: 0.72rem;
+            font-weight: 900;
+            padding: 2px 10px;
+            border-radius: 999px;
+            letter-spacing: 0.06em;
+        }
+
+        .ripant-title {
+            font-size: 1.35rem;
+            font-weight: 900;
+            letter-spacing: 0.04em;
+            line-height: 1.3;
+        }
+
+        .ripant-btn {
+            background: #ffffff;
+            color: #4f46e5;
+            font-size: 0.9rem;
+            font-weight: 900;
+            padding: 10px 22px;
+            border-radius: 999px;
+            white-space: nowrap;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            transition: transform 0.2s ease;
+        }
+
+        .ripant-banner:hover .ripant-btn {
+            transform: scale(1.05);
+        }
+
         .card-panel {
             background: var(--bg-card);
             border-radius: 16px;
@@ -793,6 +856,9 @@
             nav ul { gap: 14px; }
             .hero { padding: 36px 16px 56px; }
             .hero h1 { font-size: 1.55rem; }
+            .ripant-banner { flex-direction: column; align-items: flex-start; padding: 20px; }
+            .ripant-title { font-size: 1.2rem; }
+            .ripant-btn { align-self: flex-end; }
             .card-panel { padding: 24px 18px; }
             .app-grid { grid-template-columns: 1fr; }
             .latest-pdf-card { flex-direction: column; align-items: stretch; }
@@ -838,6 +904,15 @@
     </section>
 
     <main class="main-container">
+
+        <!-- ✨ 特設サイト RIPANT 公開中バナー -->
+        <a href="https://96da44kazu-debug.github.io/RIPANT/" target="_blank" rel="noopener noreferrer" class="ripant-banner">
+            <div class="ripant-banner-content">
+                <span class="ripant-badge">✨ SPECIAL SITE</span>
+                <span class="ripant-title">特設サイト RIPANT 公開中！</span>
+            </div>
+            <span class="ripant-btn">サイトを見る ↗</span>
+        </a>
 
         <!-- 名言パネル -->
         <div class="card-panel">
@@ -1011,8 +1086,8 @@
             }
         ];
 
-        // 公開中のWebアプリ数（理科スタイル診断、理科ゲーム、理科シミュレータ、5分間チェック、理科小説 = 5個）
-        const PUBLISHED_APPS_COUNT = 5;
+        // 公開中のWebアプリ・特設サイト数（RIPANT、理科スタイル診断、理科ゲーム、理科シミュレータ、5分間チェック、理科小説 = 6個）
+        const PUBLISHED_APPS_COUNT = 6;
 
         // ==========================================
         // 2. 今日の日付（YYYY-MM-DD形式・日本時間基準）を取得
